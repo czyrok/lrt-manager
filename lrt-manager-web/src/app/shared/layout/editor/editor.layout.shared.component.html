@@ -1,0 +1,21 @@
+<div class="h-full bg-white-4 grid grid-rows-[auto_1fr]">
+    <div class="pt-2 pb-2">
+        <app-shared-layout-action-bar>
+            <ng-template #content>
+                <app-shared-interactive-select [required]="true" name="Sélectionner un fichier"
+                    [choices]="this.fileOptions"
+                    (choiceEvent)="this.updateSelectedFile($event)"></app-shared-interactive-select>
+            </ng-template>
+
+            <ng-template #content>
+                <app-shared-interactive-button [highlight]="true" text="Formater"
+                    (clickEvent)="this.formatCode()"></app-shared-interactive-button>
+            </ng-template>
+        </app-shared-layout-action-bar>
+    </div>
+
+    <ng-container *ngIf="this.thereIsSelectedFile()">
+        <ngx-monaco-editor [options]="this.getSelectedFileEditorOptions()" [(ngModel)]="this.selectedFileContent"
+            (init)="this.onEditorInit($event)"></ngx-monaco-editor>
+    </ng-container>
+</div>

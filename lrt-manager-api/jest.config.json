@@ -1,0 +1,11 @@
+{
+	"rootDir": "out/test",
+	"collectCoverageFrom": [
+		"<rootDir>/**/*.spec.ts"
+	],
+	"collectCoverage": true,
+	"coverageReporters": [
+		"json",
+		"text"
+	]
+}

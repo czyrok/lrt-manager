@@ -1,0 +1,17 @@
+<button *ngIf="this.appearance === 'link'"
+    class="block m-1 text-white-1 text-base underline transition-colors duration-200 hover:text-red-a active:text-red-c">{{
+    this.text }}</button>
+
+<button *ngIf="this.appearance === 'button' && !this.highlight && !this.scale"
+    class="py-1.5 px-3 text-sm rounded-full transition-colors duration-200 bg-black-1 text-white-1 hover:bg-black-3 active:bg-black-1 focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100">{{
+    this.text }}</button>
+<button *ngIf="this.appearance === 'button' && !this.highlight && this.scale"
+    class="py-1.5 px-3 text-lg rounded-full transition-colors duration-200 bg-black-1 text-white-1 hover:bg-black-3 active:bg-black-1 focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100">{{
+    this.text }}</button>
+
+<button *ngIf="this.appearance === 'button' && this.highlight && !this.scale"
+    class="py-1.5 px-3 text-sm rounded-full transition-colors duration-200 bg-red-c text-white-1 hover:bg-red-a active:bg-red-c focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100">{{
+    this.text }}</button>
+<button *ngIf="this.appearance === 'button' && this.highlight && this.scale"
+    class="py-1.5 px-3 text-lg rounded-full transition-colors duration-200 bg-red-c text-white-1 hover:bg-red-a active:bg-red-c focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100">{{
+    this.text }}</button>

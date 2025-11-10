@@ -1,0 +1,10 @@
+<a *ngIf="this.redirect"
+    class="block m-1 text-black-1 text-lg transition-colors duration-200 hover:text-red-e active:text-red-a"
+    [routerLink]="redirect">
+    <span [ngClass]="'icofont-' + this.icofont"></span>
+</a>
+
+<button *ngIf="!this.redirect"
+    class="block m-1 text-black-1 text-lg transition-colors duration-200 hover:text-red-e active:text-red-a">
+    <span [ngClass]="'icofont-' + this.icofont"></span>
+</button>

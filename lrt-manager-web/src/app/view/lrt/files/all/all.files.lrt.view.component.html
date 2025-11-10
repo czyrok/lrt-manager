@@ -1,0 +1,43 @@
+<app-shared-layout-page-all>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Visualisation des fichiers LRT"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template content>
+        <app-shared-layout-action-bar>
+            <ng-template #content></ng-template>
+
+            <ng-template #content>
+                <app-shared-interactive-link appearance="button" [highlight]="true" [scale]="true"
+                    [redirect]="['/', 'lrt', 'files', 'add']" text="Créer"></app-shared-interactive-link>
+            </ng-template>
+        </app-shared-layout-action-bar>
+    </ng-template>
+
+    <ng-template content [max]="true">
+        <app-shared-layout-table *rxLet="this.lrtFilesTableObservable; let lrtFilesTable"
+            (deleteEvent)="this.onDeleteEvent($event)">
+            <line>
+                <first text="Nom"></first>
+                <first text="Client"></first>
+                <first text="Solution"></first>
+                <first text="Action" [useForFilter]="false"></first>
+            </line>
+
+            <line *ngFor="let lrtFile of lrtFilesTable.lrtFilesTable" [value]="lrtFile">
+                <case [text]="lrtFile.filePath"></case>
+                <case [text]="lrtFile.clientTrigram"></case>
+                <case [text]="lrtFile.lrtSolutionName"></case>
+                <case>
+                    <ng-template content>
+                        <app-shared-interactive-action icofont="ui-edit"
+                            [redirect]="['./', lrtFile.filePath, 'edit']"></app-shared-interactive-action>
+                        <app-shared-interactive-action icofont="ui-delete"
+                            (clickEvent)="this.deleteFiles([lrtFile])"></app-shared-interactive-action>
+                    </ng-template>
+                </case>
+            </line>
+        </app-shared-layout-table>
+    </ng-template>
+</app-shared-layout-page-all>

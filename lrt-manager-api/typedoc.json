@@ -1,0 +1,8 @@
+{
+	"name": "WS Lib",
+	"entryPointStrategy": "resolve",
+	"entryPoints": ["src/pack/index.ts"],
+	"readme": "README.md",
+	"tsconfig": "tsconfig.json",
+	"out": "out/docs"
+}

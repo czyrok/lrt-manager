@@ -1,0 +1,23 @@
+<h1 *ngIf="this.type === 'h1' && this.colorType === 'white'" class="text-white-1 text-3xl font-bold">{{ this.text }}
+</h1>
+<h2 *ngIf="this.type === 'h2' && this.colorType === 'white'" class="text-white-1 text-2xl font-bold">{{ this.text }}
+</h2>
+<h3 *ngIf="this.type === 'h3' && this.colorType === 'white'" class="text-white-1 text-xl font-bold">{{ this.text }}</h3>
+<p *ngIf="this.type === 'p' && this.colorType === 'white'" class="text-white-1 text-base">{{ this.text }}</p>
+<th *ngIf="this.type === 'th' && this.colorType === 'white'" class="text-white-1 text-base font-bold">{{ this.text }}
+</th>
+<label *ngIf="this.type === 'label' && this.colorType === 'white'" class="text-white-1 text-base">{{ this.text
+    }}</label>
+
+<h1 *ngIf="this.type === 'h1' && this.colorType === 'black'" class="text-black-1 text-3xl font-bold">{{ this.text }}
+</h1>
+<h2 *ngIf="this.type === 'h2' && this.colorType === 'black'" class="text-black-1 text-2xl font-bold">{{ this.text }}
+</h2>
+<h3 *ngIf="this.type === 'h3' && this.colorType === 'black'" class="text-black-1 text-xl font-bold">{{ this.text }}</h3>
+<p *ngIf="this.type === 'p' && this.colorType === 'black'" class="text-black-1 text-base">{{ this.text }}</p>
+<th *ngIf="this.type === 'th' && this.colorType === 'black'" class="text-black-1 text-base font-bold">{{ this.text }}
+</th>
+<label *ngIf="this.type === 'label' && this.colorType === 'black'" class="text-black-1 text-base">{{ this.text
+    }}</label>
+
+<p *ngIf="this.type === 'error'" class="text-red-c text-sm">{{ this.text }}</p>

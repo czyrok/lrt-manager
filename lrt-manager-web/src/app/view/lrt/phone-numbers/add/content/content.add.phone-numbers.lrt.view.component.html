@@ -1,0 +1,80 @@
+<app-shared-layout-page-split>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Ajouter des numéros de téléphones"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <part [partForm]="this.phoneNumbersGeneratorForm">
+        <ng-template top>
+            <app-shared-static-text type="h3" text="Générer des numéros de téléphone"
+                colorType="black"></app-shared-static-text>
+        </ng-template>
+
+        <ng-template content>
+            <div class="flex flex-col items-center">
+                <app-shared-static-text type="label" text="Premier numéro" colorType="black"></app-shared-static-text>
+
+                <app-shared-interactive-input placeholder="Saisissez le premier numéro"
+                    [control]="this.firstPhoneNumberControlGeneratorForm"></app-shared-interactive-input>
+                <app-shared-static-text
+                    *ngIf="this.firstPhoneNumberControlGeneratorForm.invalid && this.firstPhoneNumberControlGeneratorForm.hasError('required')"
+                    type="error" text="Le champs est requis"></app-shared-static-text>
+                <app-shared-static-text
+                    *ngIf="this.firstPhoneNumberControlGeneratorForm.invalid && this.firstPhoneNumberControlGeneratorForm.hasError('pattern')"
+                    type="error" text="La saisie doit être un numéro de téléphone valide"></app-shared-static-text>
+            </div>
+        </ng-template>
+
+        <ng-template content>
+            <div class="flex flex-col items-center">
+                <app-shared-static-text type="label" text="Tranche de numéros"
+                    colorType="black"></app-shared-static-text>
+
+                <app-shared-interactive-input type="number" placeholder="Saisissez la tranche de numéros"
+                    [control]="this.repetitionsCountControlGeneratorForm"></app-shared-interactive-input>
+                <app-shared-static-text
+                    *ngIf="this.repetitionsCountControlGeneratorForm.invalid && this.repetitionsCountControlGeneratorForm.hasError('required')"
+                    type="error" text="Le champs est requis"></app-shared-static-text>
+                <app-shared-static-text
+                    *ngIf="this.repetitionsCountControlGeneratorForm.invalid && this.repetitionsCountControlGeneratorForm.hasError('min')"
+                    type="error" text="La tranche de numéros doit être de 1 minimum"></app-shared-static-text>
+            </div>
+        </ng-template>
+
+        <ng-template bottom>
+            <app-shared-interactive-button [highlight]="true" text="Ajouter dans la saisie"
+                (clickEvent)="this.onGeneratorEvent()"></app-shared-interactive-button>
+        </ng-template>
+    </part>
+
+    <part [partForm]="this.InputForm">
+        <ng-template top>
+            <app-shared-static-text type="h3" text="Saisie des numéros de téléphone"
+                colorType="black"></app-shared-static-text>
+        </ng-template>
+
+        <ng-template content>
+            <div class="flex flex-col items-center">
+                <app-shared-static-text type="label" text="Saisie" colorType="black"></app-shared-static-text>
+
+                <app-shared-interactive-text-area placeholder="Exemple: 0830405744;0830405744"
+                    [control]="this.phoneNumbersInputControlInputForm"></app-shared-interactive-text-area>
+                <app-shared-static-text
+                    *ngIf="this.phoneNumbersInputControlInputForm.invalid && this.phoneNumbersInputControlInputForm.hasError('required')"
+                    type="error" text="Le champs est requis"></app-shared-static-text>
+                <app-shared-static-text
+                    *ngIf="this.phoneNumbersInputControlInputForm.invalid && this.phoneNumbersInputControlInputForm.hasError('pattern')"
+                    type="error"
+                    text="La saisie doit être des numéros de téléphone séparés par des ;"></app-shared-static-text>
+            </div>
+        </ng-template>
+    </part>
+
+    <ng-template #bottom>
+        <app-shared-interactive-link appearance="button" [scale]="true" [redirect]="['/', 'lrt', 'phone-numbers']"
+            text="Annuler"></app-shared-interactive-link>
+
+        <app-shared-interactive-button [highlight]="true" [scale]="true" text="Ajouter"
+            (clickEvent)="this.onAddEvent()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-split>

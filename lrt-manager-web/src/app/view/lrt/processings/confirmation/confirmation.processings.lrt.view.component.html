@@ -1,0 +1,19 @@
+<app-shared-layout-page-all>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Confirmer les modifications" colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template content [max]="true">
+        <app-shared-layout-editor *rxLet="this.summaryGitObservable; let summary">
+            <file *ngFor="let file of summary.summary" [fileName]="file.filePath"
+                [codeContent]="file.fileContent ?? 'Fichier supprimé'" [readOnly]="true"></file>
+        </app-shared-layout-editor>
+    </ng-template>
+
+    <ng-template #bottom>
+        <app-shared-interactive-button [scale]="true" text="Annuler"></app-shared-interactive-button>
+
+        <app-shared-interactive-button [highlight]="true" [scale]="true" text="Confirmer"
+            (clickEvent)="this.onConfirmEvent()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-all>

@@ -1,0 +1,36 @@
+<header class="bg-black-1 p-2 flex justify-between items-center">
+    <img class="h-10" src="./assets/img/logo.png" alt="Logo de l'entreprise">
+
+    <nav>
+        <ul class="flex">
+            <li><app-shared-interactive-link [redirect]="['/', 'home']" text="Accueil"></app-shared-interactive-link>
+            </li>
+            <li *ngIf="this.isLogged()">
+                <app-shared-interactive-link [redirect]="['/', 'lrt', 'phone-numbers']"
+                    text="Numéros"></app-shared-interactive-link>
+            </li>
+            <li *ngIf="this.isLogged()">
+                <app-shared-interactive-link [redirect]="['/', 'lrt', 'files']"
+                    text="LRT"></app-shared-interactive-link>
+            </li>
+            <li *ngIf="this.isLogged()">
+                <app-shared-interactive-link [redirect]="['/', 'lrt', 'processings']"
+                    text="Traitements"></app-shared-interactive-link>
+            </li>
+            <li *ngIf="this.isLogged()">
+                <app-shared-interactive-link [redirect]="['/', 'lrt', 'synchronization']"
+                    text="Synchronisation"></app-shared-interactive-link>
+            </li>
+            <li *ngIf="this.isLogged()">
+                <app-shared-interactive-button appearance="link" text="Déconnexion"
+                    (clickEvent)="this.logout()"></app-shared-interactive-button>
+            </li>
+            <li *ngIf="!this.isLogged()">
+                <app-shared-interactive-button appearance="link" text="Connexion"
+                    (clickEvent)="this.login()"></app-shared-interactive-button>
+            </li>
+        </ul>
+    </nav>
+
+    <app-shared-static-text type="h1" text="LRT Manager" colorType="white"></app-shared-static-text>
+</header>

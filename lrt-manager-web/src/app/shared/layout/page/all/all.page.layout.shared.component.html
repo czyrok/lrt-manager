@@ -1,0 +1,23 @@
+<div class="w-full h-full grid grid-rows-[auto_1fr]">
+    <app-shared-layout-page-header></app-shared-layout-page-header>
+
+    <div class="py-8 box-border w-full h-full flex justify-center items-center">
+        <div class="bg-white-1 w-full h-full py-10 box-border flex flex-col gap-y-10">
+            <div *ngIf="this.topTemplateRef" class="px-10 gap-x-2 flex flex-rows items-center">
+                <ng-container *ngTemplateOutlet="this.topTemplateRef"></ng-container>
+            </div>
+
+            <div *ngIf="this.contents.length > 0" class="h-full gap-y-2 flex flex-col">
+                <div *ngFor="let content of this.contents"
+                    class="[&.max]:h-full flex flex-col items-center [&>*]:w-full [&.max>*]:h-full"
+                    [ngClass]="{ max: content.max }">
+                    <ng-container *ngTemplateOutlet="content.selfTemplateRef"></ng-container>
+                </div>
+            </div>
+
+            <div *ngIf="this.bottomTemplateRef" class="px-10 gap-x-2 flex flex-rows justify-center items-center">
+                <ng-container *ngTemplateOutlet="this.bottomTemplateRef"></ng-container>
+            </div>
+        </div>
+    </div>
+</div>

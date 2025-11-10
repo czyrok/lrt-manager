@@ -1,0 +1,6 @@
+<textarea *ngIf="!this.control" [(ngModel)]="this.textAreaNgModel" [placeholder]="this.placeholder" rows="12" cols="75"
+    class="resize p-1.5 text-sm rounded-2xl transition-colors duration-200 bg-black-1 text-white-1 focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100"></textarea>
+
+<textarea *ngIf="this.control" [formControl]="this.control" [(ngModel)]="this.textAreaNgModel"
+    [placeholder]="this.placeholder" rows="12" cols="75"
+    class="resize p-1.5 text-sm rounded-2xl transition-colors duration-200 bg-black-1 text-white-1 focus:outline-none focus:ring-2 focus:ring-red-a focus:ring-offset-1 focus:ring-opacity-100"></textarea>

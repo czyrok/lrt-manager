@@ -1,0 +1,36 @@
+<div class="w-full h-full flex flex-col">
+    <app-shared-layout-page-header></app-shared-layout-page-header>
+
+    <div class="py-8 w-full h-full flex justify-center items-center">
+        <ng-container *ngIf="this.pageForm; then formTemplateRef; else withoutFormTemplateRef"></ng-container>
+
+        <ng-template #formTemplateRef>
+            <form [formGroup]="this.pageForm" class="bg-white-1 w-3/4 p-10 flex flex-col gap-y-10">
+                <ng-container *ngTemplateOutlet="contentTemplateRef"></ng-container>
+            </form>
+        </ng-template>
+
+        <ng-template #withoutFormTemplateRef>
+            <div class="bg-white-1 w-3/4 p-10 flex flex-col gap-y-10">
+                <ng-container *ngTemplateOutlet="contentTemplateRef"></ng-container>
+            </div>
+        </ng-template>
+
+        <ng-template #contentTemplateRef>
+            <div class="gap-x-2 flex flex-rows items-center">
+                <ng-container *ngTemplateOutlet="this.topTemplateRef"></ng-container>
+            </div>
+
+            <div *ngIf="this.contentTemplateRefs.length > 0" class="flex flex-col gap-y-2">
+                <div *ngFor="let contentTemplateRef of this.contentTemplateRefs"
+                    class="flex flex-col items-center [&>*]:w-full">
+                    <ng-container *ngTemplateOutlet="contentTemplateRef"></ng-container>
+                </div>
+            </div>
+
+            <div *ngIf="this.bottomTemplateRef" class="gap-x-2 flex flex-rows justify-center items-center">
+                <ng-container *ngTemplateOutlet="this.bottomTemplateRef"></ng-container>
+            </div>
+        </ng-template>
+    </div>
+</div>

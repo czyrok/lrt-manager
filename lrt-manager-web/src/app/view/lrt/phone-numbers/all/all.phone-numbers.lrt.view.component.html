@@ -1,0 +1,39 @@
+<app-shared-layout-page-all>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Visualisation des numéros de téléphone"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template content>
+        <app-shared-layout-action-bar>
+            <ng-template #content></ng-template>
+
+            <ng-template #content>
+                <app-shared-interactive-link appearance="button" [highlight]="true" [scale]="true"
+                    [redirect]="['/', 'lrt', 'phone-numbers', 'add']" text="Ajouter"></app-shared-interactive-link>
+            </ng-template>
+        </app-shared-layout-action-bar>
+    </ng-template>
+
+    <ng-template content [max]="true" *rxLet="this.phoneNumbersTableObservable; let phoneNumbersTable">
+        <app-shared-layout-table (deleteEvent)="this.onDeleteEvent($event)">
+            <line>
+                <first text="Numéro de téléphone"></first>
+                <first text="Client"></first>
+                <first text="Solution"></first>
+                <first text="Action" [useForFilter]="false"></first>
+            </line>
+            <line *ngFor="let phoneNumberLine of phoneNumbersTable.phoneNumbersTable" [value]="phoneNumberLine">
+                <case [text]="phoneNumberLine.phoneNumber"></case>
+                <case [text]="phoneNumberLine.clientTrigram"></case>
+                <case [text]="phoneNumberLine.lrtSolutionName"></case>
+                <case>
+                    <ng-template content>
+                        <app-shared-interactive-action icofont="ui-delete"
+                            (clickEvent)="this.deleteFiles([phoneNumberLine])"></app-shared-interactive-action>
+                    </ng-template>
+                </case>
+            </line>
+        </app-shared-layout-table>
+    </ng-template>
+</app-shared-layout-page-all>

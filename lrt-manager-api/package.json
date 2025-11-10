@@ -1,0 +1,57 @@
+{
+  "name": "lrt-manager",
+  "version": "1.0.0",
+  "description": "LRT Manager is an application to manage LRT files",
+  "main": "out/dist/app/app.js",
+  "types": "out/dist/app/app.d.js",
+  "scripts": {
+    "node": "cross-var node --unhandled-rejections=strict -r dotenv/config ./out/dist/app/app.js dotenv_config_path=$npm_config_env_file",
+    "start": "npm run build && npm run node --env-file=.dev.env",
+    "start:acceptance": "npm run build && npm run node --env-file=.acceptance.env",
+    "start:prod": "npm run build && npm run node --env-file=.prod.env",
+    "build": "npm run clean:build && tsc --project ./tsconfig.app.json",
+    "build:test": "npm run clean:test && tsc --project ./tsconfig.test.json",
+    "build:lib": "npm explore ws-lib -- npm install && npm explore ws-lib -- npm run build",
+    "test": "npm run build:test && jest",
+    "docs": "npm run clean:docs && typedoc",
+    "clean": "rimraf out/",
+    "clean:build": "rimraf out/dist/",
+    "clean:test": "rimraf out/test/",
+    "clean:docs": "rimraf out/docs/"
+  },
+  "homepage": "https://gitlab-ce.tims.fr/d.valentin/lrt-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab-ce.tims.fr/d.valentin/lrt-manager"
+  },
+  "keywords": [
+    "lrt",
+    "manager",
+    "typescript"
+  ],
+  "author": "Dylan Valentin",
+  "devDependencies": {
+    "@types/jest": "^29.5.1",
+    "@types/ssh2-sftp-client": "^9.0.0",
+    "@types/uuid": "^9.0.1",
+    "jest": "^29.5.0",
+    "typedoc": "^0.24.7"
+  },
+  "dependencies": {
+    "@sentry/node": "^5.5.0",
+    "azure-ad-jwt-lite": "^1.2.1",
+    "cross-var": "^1.1.0",
+    "dotenv": "^16.0.3",
+    "fast-xml-parser": "^4.2.2",
+    "fflate": "^0.7.4",
+    "rimraf": "^5.0.0",
+    "rxjs": "^7.8.1",
+    "simple-git": "^3.18.0",
+    "socket.io": "^4.6.1",
+    "ssh2-sftp-client": "^9.1.0",
+    "typescript": "^5.0.4",
+    "uuid": "^9.0.0",
+    "ws-lib": "git+https://gitlab-ce.tims.fr/d.valentin/ws-lib",
+    "zod": "^3.21.4"
+  }
+}

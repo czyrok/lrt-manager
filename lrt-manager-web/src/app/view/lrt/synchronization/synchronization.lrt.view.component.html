@@ -1,0 +1,39 @@
+<app-shared-layout-page-center>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Synchronisation des fichiers LRT"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template #content>
+        <div class="flex flex-col items-center">
+            <app-shared-static-text type="label" text="Type de synchronisation"
+                colorType="black"></app-shared-static-text>
+
+            <app-shared-interactive-select name="Sélectionner la source" [choices]="this.categoriesOptions"
+                [required]="true" [control]="this.categoryControlSynchronizationForm"
+                (choiceEvent)="this.onCategoryChoiceEvent($event)"></app-shared-interactive-select>
+            <app-shared-static-text
+                *ngIf="this.categoryControlSynchronizationForm.invalid && this.categoryControlSynchronizationForm.hasError('required')"
+                type="error" text="Le champs est requis"></app-shared-static-text>
+        </div>
+    </ng-template>
+
+    <ng-template #content>
+        <div class="flex flex-col items-center">
+            <app-shared-static-text type="label" text="Choix de la sauvegarde"
+                colorType="black"></app-shared-static-text>
+
+            <app-shared-interactive-select name="Sélectionner la sauvegarde"
+                [choices]="this.synchronizationCategoryOptionsOptions" [required]="true"
+                [control]="this.categoryOptionControlSynchronizationForm"></app-shared-interactive-select>
+            <app-shared-static-text
+                *ngIf="this.categoryOptionControlSynchronizationForm.invalid && this.categoryOptionControlSynchronizationForm.hasError('required')"
+                type="error" text="Le champs est requis"></app-shared-static-text>
+        </div>
+    </ng-template>
+
+    <ng-template #bottom>
+        <app-shared-interactive-button [highlight]="true" [scale]="true" text="Confirmer"
+            (clickEvent)="this.onConfirmEvent()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-center>

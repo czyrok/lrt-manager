@@ -1,0 +1,17 @@
+<app-shared-layout-page-center>
+    <ng-template #top>
+        <app-shared-static-text *ngIf="!this.isLogged()" type="h2" text="Bienvenue sur LRT Manager"
+            colorType="black"></app-shared-static-text>
+
+        <app-shared-static-text *ngIf="this.isLogged()" type="h2"
+            text="Bienvenue sur LRT Manager, {{ this.getUserName() }} !" colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template #bottom>
+        <app-shared-interactive-link *ngIf="this.isLogged()" appearance="button" [highlight]="true" [scale]="true"
+            [redirect]="['/', 'lrt', 'phone-numbers']" text="Accéder"></app-shared-interactive-link>
+
+        <app-shared-interactive-button *ngIf="!this.isLogged()" appearance="button" [highlight]="true" [scale]="true"
+            text="Connexion" (clickEvent)="this.login()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-center>

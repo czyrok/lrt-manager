@@ -1,0 +1,52 @@
+<app-shared-layout-page-center [pageForm]="this.infoForm">
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Saisie pour la création d'un fichier LRT"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template #content>
+        <div class="flex flex-col items-center">
+            <app-shared-static-text type="label" text="Client" colorType="black"></app-shared-static-text>
+
+            <app-shared-interactive-input placeholder="Entrez le trigramme du client"
+                [control]="this.clientTrigramControlInfoForm"></app-shared-interactive-input>
+            <app-shared-static-text
+                *ngIf="this.clientTrigramControlInfoForm.invalid && this.clientTrigramControlInfoForm.hasError('required')"
+                type="error" text="Le champs est requis"></app-shared-static-text>
+        </div>
+    </ng-template>
+
+    <ng-template #content>
+        <div class="flex flex-col items-center">
+            <app-shared-static-text type="label" text="Solution" colorType="black"></app-shared-static-text>
+
+            <app-shared-interactive-select name="Sélectionner la solution" [choices]="this.lrtSolutionsArrayOptions"
+                [required]="true" [control]="this.lrtSolutionNameControlInfoForm"
+                (choiceEvent)="this.onSolutionChoiceEvent($event)"></app-shared-interactive-select>
+            <app-shared-static-text
+                *ngIf="this.lrtSolutionNameControlInfoForm.invalid && this.lrtSolutionNameControlInfoForm.hasError('required')"
+                type="error" text="Le champs est requis"></app-shared-static-text>
+        </div>
+    </ng-template>
+
+    <ng-template #content>
+        <div class="flex flex-col items-center">
+            <app-shared-static-text type="label" text="Modèle du fichier" colorType="black"></app-shared-static-text>
+
+            <app-shared-interactive-select name="Sélectionner le modèle du fichier"
+                [choices]="this.lrtFilesArrayOptions" [required]="true" [control]="this.lrtFileControlInfoForm"
+                (choiceEvent)="this.onLrtFileChoiceEvent($event)"></app-shared-interactive-select>
+            <app-shared-static-text
+                *ngIf="this.lrtFileControlInfoForm.invalid && this.lrtFileControlInfoForm.hasError('required')"
+                type="error" text="Le champs est requis"></app-shared-static-text>
+        </div>
+    </ng-template>
+
+    <ng-template #bottom>
+        <app-shared-interactive-link appearance="button" [scale]="true" [redirect]="['/', 'lrt', 'files']"
+            text="Annuler"></app-shared-interactive-link>
+
+        <app-shared-interactive-button appearance="button" [highlight]="true" [scale]="true" text="Continuer"
+            (clickEvent)="this.onSubmitEvent()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-center>

@@ -1,0 +1,79 @@
+<div class="h-full flex flex-col gap-y-2 pt-2 bg-white-4">
+    <app-shared-layout-action-bar>
+        <ng-template #content>
+            <app-shared-interactive-select name="Filtrer par" [choices]="this.usedTableFilterOptions"
+                (choiceEvent)="this.updateTableFilterChoice($event)"></app-shared-interactive-select>
+
+            <app-shared-interactive-input placeholder="Rechercher"
+                (textEvent)="this.updateTableFilterText($event)"></app-shared-interactive-input>
+        </ng-template>
+
+        <ng-template #content>
+            <ng-container *ngIf="deleteButtonText && this.selectedLineIndexes.length > 0">
+                <app-shared-static-text type="p" [text]="this.selectedLineIndexes.length + ' sélectionnés'"
+                    colorType="black"></app-shared-static-text>
+
+                <app-shared-interactive-button text="Désélectionner"
+                    (clickEvent)="this.unselectAll()"></app-shared-interactive-button>
+
+                <app-shared-interactive-button [highlight]="true" [text]="this.deleteButtonText"
+                    (clickEvent)="this.onDeleteEvent()"></app-shared-interactive-button>
+            </ng-container>
+        </ng-template>
+    </app-shared-layout-action-bar>
+
+    <table class="w-full flex flex-col bg-white-4">
+        <ng-container *ngIf="this.lines">
+            <tr *ngFor="let line of this.lines; let lineIndex = index"
+                class="grid [&.select]:grid-cols-[auto_1fr] [&:not(.select)]:grid-cols-1 odd:bg-white-4 even:bg-white-3 [&:not(.not)]:active:bg-red-c [&:not(.not)]:hover:bg-red-a [&:not(.not)]:cursor-pointer transition-colors duration-200"
+                [ngClass]="{ active: isSelected(lineIndex), select: deleteButtonText, not: lineIndex == 0 }">
+                <ng-container
+                    *ngIf="lineIndex == 0; then headLineTemplateRef; else toFilterLineTemplateRef"></ng-container>
+
+                <ng-template #headLineTemplateRef>
+                    <th *ngIf="deleteButtonText" (click)="deleteButtonText ? this.toggleSelectAll() : null"
+                        class="flex justify-center p-2">
+                        <div class="w-10 h-10 flex justify-center items-center">{{ this.oneSelected() ? 'X' : '0' }}
+                        </div>
+                    </th>
+
+                    <span class="items-center grid grid-flow-col auto-cols-fr">
+                        <span *ngFor="let first of line.firsts" class="flex justify-center p-2">
+                            <app-shared-static-text type="th" [text]="first.text" colorType="black">
+
+                            </app-shared-static-text>
+                        </span>
+                    </span>
+                </ng-template>
+
+                <ng-template #toFilterLineTemplateRef>
+                    <ng-container *ngIf="this.filterLine(line)">
+                        <td *ngIf="deleteButtonText"
+                            (click)="deleteButtonText ? this.toggleLineSelection(lineIndex) : null"
+                            class="flex justify-center p-2">
+                            <div class="w-10 h-10 flex justify-center items-center">{{ this.isSelected(lineIndex) ? 'X'
+                                : '0'
+                                }}</div>
+                        </td>
+
+                        <span class="items-center grid grid-flow-col auto-cols-fr">
+                            <td *ngFor="let case of line.cases" class="flex justify-center p-2">
+                                <ng-container *ngIf="!case.text; then contentTemplateRef; else textTemplateRef">
+                                </ng-container>
+
+                                <ng-template #contentTemplateRef>
+                                    <ng-container *ngTemplateOutlet="case.content.selfTemplateRef"></ng-container>
+                                </ng-template>
+
+                                <ng-template #textTemplateRef>
+                                    <app-shared-static-text type="p" [text]="case.text"
+                                        colorType="black"></app-shared-static-text>
+                                </ng-template>
+                            </td>
+                        </span>
+                    </ng-container>
+                </ng-template>
+            </tr>
+        </ng-container>
+    </table>
+</div>

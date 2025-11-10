@@ -1,0 +1,33 @@
+<app-shared-layout-page-all *rxLet="this.stateObservable; let state">
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Traitements sur les fichiers LRT"
+            colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template content>
+        <app-shared-layout-action-bar>
+            <ng-template #content>
+                <app-shared-static-text type="h3" [text]="state.token.tokenName"
+                    colorType="black"></app-shared-static-text>
+            </ng-template>
+
+            <ng-template #content>
+                <app-shared-interactive-button [highlight]="true" [scale]="true"
+                    text="Annuler"></app-shared-interactive-button>
+            </ng-template>
+        </app-shared-layout-action-bar>
+    </ng-template>
+
+    <ng-template content [max]="true">
+        <app-shared-layout-table [deleteButtonText]="null">
+            <line>
+                <first text="Etapes"></first>
+                <first text="Statut"></first>
+            </line>
+            <line *ngFor="let processingState of state.processingStatesList">
+                <case [text]="processingState.token.tokenName"></case>
+                <case [text]="processingState.stage"></case>
+            </line>
+        </app-shared-layout-table>
+    </ng-template>
+</app-shared-layout-page-all>

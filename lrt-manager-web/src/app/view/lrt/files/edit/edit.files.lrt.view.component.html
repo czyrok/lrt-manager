@@ -1,0 +1,23 @@
+<app-shared-layout-page-all>
+    <ng-template #top>
+        <app-shared-static-text type="h2" text="Modifier le fichier" colorType="black"></app-shared-static-text>
+    </ng-template>
+
+    <ng-template content>
+        <app-shared-alert-flash [message]="this.warningMessage"></app-shared-alert-flash>
+    </ng-template>
+
+    <ng-template content [max]="true">
+        <app-shared-layout-editor *rxLet="this.lrtFileObservable; let lrtFile">
+            <file [fileName]="lrtFile.filePath" [(codeContent)]="this.codeContent"></file>
+        </app-shared-layout-editor>
+    </ng-template>
+
+    <ng-template #bottom>
+        <app-shared-interactive-link appearance="button" [scale]="true" [redirect]="['/', 'lrt', 'files']"
+            text="Annuler"></app-shared-interactive-link>
+
+        <app-shared-interactive-button [highlight]="true" [scale]="true" text="Modifier"
+            (clickEvent)="this.onEditEvent()"></app-shared-interactive-button>
+    </ng-template>
+</app-shared-layout-page-all>
